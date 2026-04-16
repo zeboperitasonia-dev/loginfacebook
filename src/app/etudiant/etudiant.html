@@ -1,0 +1,45 @@
+<h2 class="text-2xl font-bold mb-6 text-gray-800">
+  Liste des étudiants
+</h2>
+
+<ul class="space-y-4">
+  <li *ngFor="let student of students"
+      class="p-4 bg-white shadow rounded-xl flex justify-between items-center hover:shadow-lg transition">
+
+    <!-- 👤 Nom + icône -->
+    <span class="flex items-center gap-3 text-gray-700 font-medium">
+      
+      <div class="p-2 bg-blue-100 rounded-full">
+        <!-- 🔥 SVG PERSONNE STYLE FLATICON -->
+        <svg xmlns="http://www.w3.org/2000/svg" 
+             viewBox="0 0 24 24" 
+             class="w-5 h-5 text-blue-600 fill-current">
+          <path d="M12 12c2.761 0 5-2.462 5-5.5S14.761 1 12 1 7 3.462 7 6.5 9.239 12 12 12zm0 2c-3.866 0-7 2.239-7 5v2h14v-2c0-2.761-3.134-5-7-5z"/>
+        </svg>
+      </div>
+
+      {{ student.name }}
+    </span>
+
+    <!-- 🔥 Bouton profil -->
+    <a 
+      [routerLink]="['/students', student.id]"
+      class="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 active:scale-95 transition"
+    >
+
+      <span>Voir profil</span>
+
+      <!-- ➡️ Flèche -->
+      <svg xmlns="http://www.w3.org/2000/svg" 
+           class="w-4 h-4" 
+           fill="none" 
+           viewBox="0 0 24 24" 
+           stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M9 5l7 7-7 7" />
+      </svg>
+
+    </a>
+
+  </li>
+</ul>

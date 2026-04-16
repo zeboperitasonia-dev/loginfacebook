@@ -1,0 +1,45 @@
+<h2 class="text-2xl font-bold mb-6 text-gray-800">
+  Liste des cours
+</h2>
+
+<ul class="space-y-4">
+  <li *ngFor="let course of courses"
+      class="p-4 bg-white shadow rounded-xl flex justify-between items-center hover:shadow-lg transition">
+
+    <!-- 📚 Nom + icône -->
+    <span class="flex items-center gap-3 text-gray-700 font-medium">
+      
+      <div class="p-2 bg-green-100 rounded-full">
+        <!-- 🔥 SVG LIVRE STYLE FLATICON -->
+        <svg xmlns="http://www.w3.org/2000/svg" 
+             viewBox="0 0 24 24" 
+             class="w-5 h-5 text-green-600 fill-current">
+          <path d="M4 3h12a2 2 0 012 2v14a1 1 0 01-1.447.894L12 17.118l-4.553 2.776A1 1 0 016 19V5a2 2 0 012-2z"/>
+        </svg>
+      </div>
+
+      {{ course.title }}
+    </span>
+
+    <!-- 🔥 Bouton détail -->
+    <a 
+      [routerLink]="['/courses', course.id]"
+      class="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 active:scale-95 transition"
+    >
+
+      <span>Voir détail</span>
+
+      <!-- ➡️ Flèche -->
+      <svg xmlns="http://www.w3.org/2000/svg" 
+           class="w-4 h-4" 
+           fill="none" 
+           viewBox="0 0 24 24" 
+           stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M9 5l7 7-7 7" />
+      </svg>
+
+    </a>
+
+  </li>
+</ul>
